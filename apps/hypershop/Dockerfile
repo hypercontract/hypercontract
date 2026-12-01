@@ -1,11 +1,11 @@
-FROM node:26@sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996 AS builder
+FROM node:26@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS builder
 WORKDIR /usr/src/app
 # docker build is expected to be run with the root of the repository as the build context
 COPY . ./
 RUN npm ci
 RUN npm run build:hypershop
 
-FROM node:26@sha256:f8e5d4bb28fa55c74f1345166a082a10b7c68f22304350c1ce0d18358ae94996
+FROM node:26@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c
 WORKDIR /usr/src/app
 COPY --from=builder /usr/src/app/package.json /usr/src/app/package-lock.json ./
 COPY --from=builder /usr/src/app/apps/hypercontract/package.json ./apps/hypercontract/
