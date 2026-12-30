@@ -46,7 +46,7 @@
         "@types/rdfjs__data-model": "2.0.9",
         "@types/rdflib": "1.2.0",
         "@types/supertest": "7.2.1",
-        "ajv": "8.20.0",
+        "ajv": "8.21.0",
         "concurrently": "10.1.0",
         "eslint": "10.17.0",
         "lodash": "4.18.1",
